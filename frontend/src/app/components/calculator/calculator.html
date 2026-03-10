@@ -1,0 +1,89 @@
+<div class="calculator-container">
+  <div class="glass-panel">
+    <h1 class="title">Calculadora de Pensão ALimentícia</h1>
+    <p class="subtitle">Efetue os cálculos de pensão com rapidez e precisão.</p>
+
+    <!-- Pílulas de Navegação para Modos (Opcional, mas aqui deixaremos tudo em cards para ter visão geral) -->
+    
+    <div class="cards-grid">
+      <!-- MODO 1: Valor -> Percentual -->
+      <div class="calc-card">
+        <div class="card-header">
+          <div class="icon-box">
+            <span class="icon">%</span>
+          </div>
+          <h2>Descobrir Percentual</h2>
+        </div>
+        <p class="card-desc">Calcule a porcentagem da pensão sobre o salário.</p>
+        
+        <div class="input-group">
+          <label>Salário Base (R$)</label>
+          <input type="number" [(ngModel)]="salario1" placeholder="Ex: 5000">
+        </div>
+        
+        <div class="input-group">
+          <label>Valor da Pensão (R$)</label>
+          <input type="number" [(ngModel)]="valorPensao1" placeholder="Ex: 1500">
+        </div>
+        
+        <button class="btn-primary" (click)="calcularPercentual()" [disabled]="!salario1 || !valorPensao1">Calcular Percentual</button>
+        
+        <div class="result-box" *ngIf="resultadoPercentual !== null" [class.show]="resultadoPercentual !== null">
+          <span class="result-label">O percentual é:</span>
+          <span class="result-value">{{resultadoPercentual}}%</span>
+        </div>
+      </div>
+
+      <!-- MODO 2: Percentual -> Valor -->
+      <div class="calc-card">
+        <div class="card-header">
+          <div class="icon-box">
+            <span class="icon">$</span>
+          </div>
+          <h2>Descobrir Valor</h2>
+        </div>
+        <p class="card-desc">Calcule o valor em Reais a partir da porcentagem.</p>
+        
+        <div class="input-group">
+          <label>Salário Base (R$)</label>
+          <input type="number" [(ngModel)]="salario2" placeholder="Ex: 5000">
+        </div>
+        
+        <div class="input-group">
+          <label>Percentual (%)</label>
+          <input type="number" [(ngModel)]="percentual2" placeholder="Ex: 30">
+        </div>
+        
+        <button class="btn-primary" (click)="calcularValorDaPensao()" [disabled]="!salario2 || !percentual2">Calcular Valor</button>
+        
+        <div class="result-box" *ngIf="resultadoValorPensao !== null" [class.show]="resultadoValorPensao !== null">
+          <span class="result-label">O valor da pensão é:</span>
+          <span class="result-value">{{formatCurrency(resultadoValorPensao)}}</span>
+        </div>
+      </div>
+
+      <!-- MODO 3: Valor da Causa -->
+      <div class="calc-card highlight-card">
+        <div class="card-header">
+          <div class="icon-box highlight-icon">
+            <span class="icon">⚖️</span>
+          </div>
+          <h2>Valor da Causa</h2>
+        </div>
+        <p class="card-desc">Calcule o valor da causa (Valor da Pensão × 12).</p>
+        
+        <div class="input-group">
+          <label>Valor da Pensão (R$)</label>
+          <input type="number" [(ngModel)]="valorPensao3" placeholder="Ex: 1500">
+        </div>
+        
+        <button class="btn-secondary" (click)="calcularValorCausa()" [disabled]="!valorPensao3">Calcular Causa</button>
+        
+        <div class="result-box highlight-result" *ngIf="resultadoValorCausa !== null" [class.show]="resultadoValorCausa !== null">
+          <span class="result-label">O valor da causa é:</span>
+          <span class="result-value">{{formatCurrency(resultadoValorCausa)}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
